@@ -58,7 +58,7 @@ capitolo nell'indice ragionato.
 |---|---|---|
 | Pagina | 13 × 21 cm | 21/13 ≈ 1,615 ≈ φ (numeri di Fibonacci) |
 | Gabbia del testo | 88 × 142 mm, 29 righe | altezza = larghezza × φ |
-| Margine interno : esterno | 20,5 : 21,5 mm | ≈ 1 : 1,05 (non aureo: oltre 500 pagine KDP richiede ≥ 19,1 mm all'interno, protrusione compresa; deciso 08/10/2026) |
+| Margine interno : esterno | 25,5 : 16,5 mm | ≈ 1 : 0,65 (non aureo: oltre 500 pagine KDP richiede ≥ 19,1 mm all'interno; portato a 25,5 mm il 14/10/2026 dopo la copia di prova, perché il testo sembrava troppo vicino al dorso) |
 | Margine di testa : piede | ≈ 26 : 42 mm | 1 : φ |
 | Discesa del titolo di capitolo | 0,236 × gabbia | 1/φ³ |
 | Epigrafe, dedica, sottotitolo | 0,618 × larghezza | 1/φ |

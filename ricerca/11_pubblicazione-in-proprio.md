@@ -2,8 +2,8 @@
 titolo: "Pubblicare in proprio «Studiare per la vita» — Amazon KDP, ISBN, obblighi di legge, licenza ed email"
 progetto: study-study-study
 documento: ricerca/11 — pubblicazione in proprio
-versione: 1.1
-data: 2026-10-08
+versione: 1.2
+data: 2026-10-14
 lingua: italiano
 collegato a: ricerca/06 (§6.1 colophon, §10.2 punti aperti, §11 riga 5), ricerca/00 (sezione G, P-01…P-06; nuovi P-09…P-15); tex/libro.tex (colophon, `\isbn`, `\editore`), tex/studiolibro.cls (geometria della pagina), tex/appendici/appA-indagine.tex (A.8)
 ---
@@ -48,7 +48,7 @@ collegato a: ricerca/06 (§6.1 colophon, §10.2 punti aperti, §11 riga 5), rice
 ## 1. Sintesi in dieci punti
 
 1. **Il formato 13 × 21 cm è ammesso.** KDP accetta per i paperback un formato personalizzato con larghezza tra 4 e 8,5 pollici (10,16–21,59 cm) e altezza tra 6 e 11,69 pollici (15,24–29,69 cm). ✔ Non è un «formato grande» (oltre 155,5 × 228,6 mm), quindi si applicano i costi normali. ✔ **(P-01 chiuso.)**
-2. **Il margine interno di 16 mm non bastava: il libro ha 556 pagine.** Il registro assumeva 360–400 pagine; KDP chiede un margine interno minimo di 0,625 pollici (15,9 mm) fino a 500 pagine e di **0,75 pollici (19,1 mm) da 501 a 700 pagine**. ✔ **Risolto (P-09 chiuso):** opzione A, margine interno **20,5 mm** ed esterno 21,5 mm, gabbia invariata (§2.3).
+2. **Il margine interno di 16 mm non bastava: il libro ha 556 pagine.** Il registro assumeva 360–400 pagine; KDP chiede un margine interno minimo di 0,625 pollici (15,9 mm) fino a 500 pagine e di **0,75 pollici (19,1 mm) da 501 a 700 pagine**. ✔ **Risolto (P-09 chiuso):** opzione A, gabbia invariata; margine interno prima 20,5 mm, poi **25,5 mm** ed esterno 16,5 mm dal 14/10/2026, dopo la copia di prova (§2.3).
 3. **Stampare in bianco e nero costa poco.** Su Amazon.it e nei mercati UE: **0,75 € fissi + 0,012 € a pagina** ✔ → con 556 pagine circa **7,42 €** a copia. Il **prezzo minimo** di listino è costo ÷ 0,60 ≈ **12,37 €**, prezzo al quale le royalty sono zero. ✔ (formula) / ◐ (calcolo)
 4. **Il dorso sarà largo circa 31,8 mm (carta bianca) o 35,3 mm (carta crema)** e la copertina intera circa **298 × 216 mm** (bianca) o **302 × 216 mm** (crema), con 3,2 mm di abbondanza. ✔ (dati di KDP) / ◐ (calcolo): verificare con il calcolatore di copertine KDP.
 5. **ISBN.** Con l'ISBN gratuito di KDP il libro compare con editore «Independently published» e si può vendere solo su KDP. ✔ Un ISBN proprio, dall'Agenzia ISBN italiana (AIE, tramite Ediser), costa **60 € + IVA per un singolo codice** (più una quota di adesione di 45 € + IVA, una tantum, sul primo ordine) e permette di comparire con il nome che si sceglie. ✔
@@ -92,6 +92,8 @@ collegato a: ricerca/06 (§6.1 colophon, §10.2 punti aperti, §11 riga 5), rice
 **Valore scelto: 20,5 mm interno, 21,5 mm esterno** (non i 19,5 / 22,5 proposti). Il motivo, verificato sul PDF: il pacchetto *microtype* sporge con virgolette, trattini a inizio riga e punteggiatura a fine riga fino a circa 1 mm **dentro il margine**. Misurando tutte le 556 pagine, con 20 mm l'inchiostro più vicino al dorso arrivava a 19,03 mm (p. 401 stampata, la tabella dei miti: virgoletta «Falso» a inizio riga), sotto il minimo di 19,05 mm; con 19,5 mm sarebbe arrivato a circa 18,5 mm. Con **20,5 mm l'inchiostro più vicino al dorso resta a 19,53 mm**; l'inchiostro più vicino al bordo esterno a 16,54 mm (minimo KDP 6,4 mm). ✔ (misura sul PDF compilato)
 
 Applicato in `tex/studiolibro.cls` (`inner=20.5mm`; commento aggiornato), nel `README.md` e nel colophon («gabbia in sezione aurea» al posto di «gabbia e margini in sezione aurea»). In più ho fatto stare la didascalia delle tabelle lunghe entro la gabbia (`\LTcapwidth`), che di norma è 101,6 mm. Il numero di pagine non cambia (556).
+
+**Aggiornamento 14/10/2026 (copia di prova KDP) — margine interno portato a 25,5 mm, esterno 16,5 mm.** Dopo aver ricevuto la copia stampata, l'autore ha giudicato il testo troppo vicino al dorso con 20,5 mm (misura sul PDF: inchiostro più vicino al dorso 19,56 mm, quasi al minimo KDP di 19,1 mm). Decisione sua: +5 mm all'interno. Ragionamento: i 19,1 mm sono un minimo di produzione, non di leggibilità; con ~556 pagine parte della pagina si perde nella curva verso il dorso (entità non misurata, dipende da carta e colla: conta la copia fisica). Applicato togliendo i 5 mm all'esterno, con gabbia di 88 mm invariata (`inner=25.5mm`, esterno 16,5 mm), quindi righe, a capo e pagine restano identici. L'esterno resta ben sopra il minimo KDP di 6,4 mm. Scartata, per ora, la gabbia più stretta (84–85 mm), che avrebbe richiesto di ricontrollare tutto il testo. Da fare: ricompilare (`latexmk`), rimisurare i margini sul PDF `[stampa,monocromo]` e ordinare una nuova copia di prova. La build di prova aveva 558 pagine, non 556: ricontrollare il dorso con il calcolatore KDP a pagine definitive. ◐ (stima mia sull'effetto della curva)
 
 Un'altra strada, più radicale, che non consiglio: passare al formato standard 5,5 × 8,5 pollici (13,97 × 21,59 cm), con gabbia più larga e meno pagine, perdendo la proporzione 21/13 ≈ φ della pagina.
 
@@ -250,7 +252,7 @@ L'autore ha sede a Cormons (Italia): si applicano il GDPR e il Codice privacy it
 
 | # | Decisione | Esito (08/10/2026) | Codice |
 |---|---|---|---|
-| 1 | Margini del template per 556 pagine | **Opzione A**, gabbia invariata; interno **20,5 mm** ed esterno 21,5 mm (19,5 / 22,5 proposti; vedi §2.3) | P-09 **chiuso** |
+| 1 | Margini del template per 556 pagine | **Opzione A**, gabbia invariata; interno **25,5 mm** ed esterno 16,5 mm dal 14/10/2026 (prima 20,5 / 21,5; vedi §2.3) | P-09 **chiuso** |
 | 2 | ISBN proprio o gratuito di KDP | **ISBN gratuito di KDP** | P-04 **chiuso** |
 | 3 | Carta bianca o crema | **Bianca** (08/10/2026, sera) | P-10 chiuso |
 | 4 | Sede dell'autore | **Cormons (Gorizia), Italia**: norme italiane ed europee; biblioteca regionale: Gorizia | P-13, P-15 (in parte chiusi) |
@@ -261,7 +263,7 @@ L'autore ha sede a Cormons (Italia): si applicano il GDPR e il Codice privacy it
 
 ## 10. Implicazioni per il libro e per il sito
 
-- **`tex/studiolibro.cls`**: fatto l'08/10/2026: `inner=20.5mm`, commenti sulle proporzioni aggiornati, colophon («gabbia in sezione aurea»), didascalie delle tabelle lunghe entro la gabbia; `README.md` aggiornato.
+- **`tex/studiolibro.cls`**: fatto l'08/10/2026 (`inner=20.5mm`), poi 14/10/2026: `inner=25.5mm`; commenti sulle proporzioni aggiornati, colophon («gabbia in sezione aurea»), didascalie delle tabelle lunghe entro la gabbia; `README.md` aggiornato.
 - **`tex/libro.tex`**:
   - `\isbn{…}`: da compilare con il numero assegnato da KDP al momento della creazione del titolo;
   - `\editore{…}`: oggi `lucalevi.com` (frontespizio); su Amazon l'editore sarà «Independently published», da tenere coerente con il colophon;

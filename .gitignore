@@ -17,3 +17,6 @@ ricerca/fonti-scaricate-2026-10-07/
 *.toc
 *.out
 
+
+# File di sistema di macOS
+.DS_Store

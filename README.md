@@ -1,6 +1,6 @@
 # Studiare per la vita
 
-> **Work in progress.** Il libro è in fase di scrittura: molti capitoli sono già in prima stesura e in revisione, altri sono ancora da scrivere. Testi, dati e struttura possono cambiare fino alla pubblicazione.
+> **Il libro è pubblicato.** [Scarica il PDF gratuito](https://www.lucalevi.com/study/) oppure [acquista la copia cartacea su Amazon](https://www.amazon.it/dp/B0HSN6XWTY).
 
 ## Che cos'è
 
@@ -27,7 +27,7 @@ All'università si formano anche gli insegnanti di domani: è da lì che il libr
 - **Due lettori, un solo libro.** Parla agli studenti e, nella Parte VI, ai docenti, con indicazioni concrete per lezioni, valutazione e formazione didattica.
 - **Tradizione classica e scienza moderna.** Ogni capitolo si apre con un'epigrafe in lingua originale (Platone, Aristotele, Cicerone, Seneca, Quintiliano, Agostino, Ugo di San Vittore…), verificata sulle fonti.
 - **Un libro che applica il proprio metodo.** Domande di ripasso a libro chiuso, riprese dei capitoli precedenti, riquadri pratici ed esercizi: il lettore studia il metodo usandolo.
-- **Aperto e senza scopo di lucro.** È un progetto di impegno sociale: il PDF sarà gratuito e il testo è distribuito con licenza Creative Commons.
+- **Aperto e senza scopo di lucro.** È un progetto di impegno sociale: il PDF è gratuito e il testo è distribuito con licenza Creative Commons.
 
 ## A che cosa serve
 
@@ -50,18 +50,19 @@ Appendici: una proposta di indagine su come studiano gli studenti italiani, sche
 
 ## Stato dei lavori
 
-Il progetto è un **work in progress**. In sintesi:
+La **prima edizione** è completa: 26 capitoli, il congedo, tre appendici e la bibliografia. Il progetto resta aperto: le correzioni entreranno nel PDF e nelle edizioni successive.
 
-- i capitoli 1–25 sono in **prima stesura**, in corso di revisione da parte dell'autore;
-- restano da scrivere il capitolo 26, il congedo, le appendici, la prefazione e le pagine introduttive;
-- dati e citazioni vengono verificati man mano (vedi `ricerca/00_registro-verifiche.md`); alcuni punti saranno ricontrollati a ridosso della pubblicazione.
+La ricerca e la stesura sono state fatte quasi per intero da un'intelligenza artificiale, Claude (di Anthropic), sotto la guida di Luca Iacolettig, che ha discusso, riletto, corretto e approvato i capitoli e ne porta la responsabilità. La Prefazione lo spiega per esteso.
 
-A lavoro concluso il libro sarà disponibile come **PDF gratuito** su [www.lucalevi.com](https://www.lucalevi.com) e in edizione cartacea a prezzo contenuto.
+## Come collaborare
+
+Hai trovato un errore, una fonte superata o un passo poco chiaro? Apri una [segnalazione](https://github.com/lucalevi/study-study-study/issues), proponi una modifica con una *pull request* oppure scrivi a luca@lucalevi.com. Se riguarda un dato o una citazione, indica la fonte: è il modo più rapido per verificarla.
 
 ## Contenuto della repository
 
 ```
 study-study-study/
+├── grafica/   la copertina e lo script che la genera
 ├── ricerca/   documenti di ricerca: scienza dell'apprendimento, dati italiani, fonti classiche,
 │              indice ragionato del libro, registro delle verifiche
 └── tex/       sorgenti LuaLaTeX del libro (classe, capitoli, appendici, bibliografia)
@@ -72,7 +73,10 @@ Il libro si compila con LuaLaTeX e biber (TeX Live o MacTeX 2023 o successivi):
 ```sh
 cd tex
 latexmk        # produce build/libro.pdf
+python3 strumenti/segnalibri.py   # aggiunge segnalibri e indice cliccabile
 ```
+
+Il secondo comando va rilanciato dopo ogni compilazione e richiede due librerie Python: `pip install pikepdf pdfplumber`.
 
 Dettagli sul template e sulle convenzioni di scrittura in `tex/README.md`.
 

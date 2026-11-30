@@ -33,16 +33,18 @@
 % ==================================================================
 %  Pagina       130 × 210 mm   (13:21, numeri di Fibonacci ≈ φ)
 %  Gabbia        88 × 142 mm   (altezza = larghezza × φ; 29 righe)
-%  Interno : esterno = 20,5 mm : 21,5 mm  (decisione 08/10/2026, opzione A:
-%                      oltre 500 pagine KDP vuole un margine interno
-%                      ≥ 19,1 mm; la gabbia di 88 mm resta, quindi righe
-%                      e pagine non cambiano. Scelti 20,5 mm e non 19,5
-%                      perché la protrusione di microtype (virgolette,
-%                      trattini a inizio riga, punteggiatura a fine
-%                      riga) spinge l'inchiostro fino a circa 1 mm nel
-%                      margine: a 20,5 mm l'inchiostro più vicino al
-%                      dorso resta a ≥ 19,5 mm. La proporzione aurea
-%                      resta in gabbia, formato e margine di testa/piede)
+%  Interno : esterno = 25,5 mm : 16,5 mm  (decisione 14/10/2026, dopo la
+%                      copia di prova KDP: a 20,5 mm il testo sembrava
+%                      troppo vicino al dorso. I 19,1 mm di KDP sono un
+%                      minimo di produzione (oltre 500 pagine), non di
+%                      leggibilità: in un libro di ~556 pagine parte
+%                      della pagina si perde nella curva verso il dorso.
+%                      Aggiunti 5 mm all'interno e tolti all'esterno: la
+%                      gabbia di 88 mm resta, quindi righe e pagine non
+%                      cambiano. Il minimo KDP all'esterno è 6,4 mm.
+%                      Storia: 16 mm -> 20,5 mm (08/10/2026) -> 25,5 mm.
+%                      La proporzione aurea resta in gabbia, formato e
+%                      margine di testa/piede)
 %  Testa   : piede   = 1 : φ   (≈ 26 mm : 42 mm)
 %  Corpo 11 pt su interlinea 14 pt: ogni spazio verticale è un
 %  multiplo di 14 pt, così le righe dei due lati del foglio coincidono.
@@ -52,7 +54,7 @@
   paperwidth=130mm, paperheight=210mm,
   textwidth=88mm,
   textheight=403pt,        % = 28 × 14 pt + \topskip (11 pt) = 29 righe
-  inner=20.5mm,
+  inner=25.5mm,
   top=26mm,
   headheight=14pt, headsep=16pt,
   footskip=30pt,
@@ -479,7 +481,7 @@
   \null\vfill
   {\footnotesize\raggedright\setlength{\parskip}{0.5\baselineskip}
    #1\par
-   \textcopyright\ \sl@anno\ \sl@autore\par
+   \textcopyright\ \sl@anno\ Luca ``\sl@autore'' Iacolettig\par
    \ifx\sl@isbn\@empty\else ISBN \sl@isbn\par\fi
    \sl@edizione\par
    \vspace{\baselineskip}
